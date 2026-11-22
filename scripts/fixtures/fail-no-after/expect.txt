@@ -1,0 +1,2 @@
+ERROR: before/home-empty.png has no after/home-empty.png
+PROOF FAILED

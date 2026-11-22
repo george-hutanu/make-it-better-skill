@@ -1,0 +1,2 @@
+ERROR: Pairs lists home-error.png, which is not in before/
+PROOF FAILED

@@ -1,0 +1,2 @@
+ERROR: Considered lists 2 rejected finalists; needs 3 to 5
+PROOF FAILED

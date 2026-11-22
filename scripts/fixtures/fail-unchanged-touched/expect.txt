@@ -1,0 +1,2 @@
+ERROR: touched pair home-ideal.png is identical before and after
+PROOF FAILED

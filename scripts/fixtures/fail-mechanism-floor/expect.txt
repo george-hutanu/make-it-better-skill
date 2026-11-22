@@ -1,0 +1,2 @@
+ERROR: IDEAS.md shows 5 distinct mechanisms; the Small floor is 6
+PROOF FAILED

@@ -1,0 +1,6 @@
+PAIR: home-empty
+ORDER: 2
+VOTE: SAME
+SCORE X: 6
+SCORE Y: 8
+j12

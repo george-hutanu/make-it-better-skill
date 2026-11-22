@@ -1,0 +1,2 @@
+ERROR: judges/home-ideal has 2 judges; Medium needs 3
+PROOF FAILED

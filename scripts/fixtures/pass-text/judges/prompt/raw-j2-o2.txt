@@ -1,0 +1,6 @@
+PAIR: prompt
+ORDER: 2
+VOTE: Y
+SCORE X: 6
+SCORE Y: 8
+j22

@@ -1,0 +1,2 @@
+ERROR: gate "largest text" is UNMEASURED but not listed under Not checked
+PROOF FAILED

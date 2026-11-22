@@ -1,0 +1,2 @@
+ERROR: Judges has no TALLY line
+PROOF FAILED

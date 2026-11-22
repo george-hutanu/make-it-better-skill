@@ -1,0 +1,2 @@
+ERROR: Verdict WIN is above the tally (NO CLEAR WIN)
+PROOF FAILED

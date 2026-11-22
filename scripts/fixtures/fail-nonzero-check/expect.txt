@@ -1,0 +1,2 @@
+ERROR: check exited 1: pnpm check:ui-text
+PROOF FAILED

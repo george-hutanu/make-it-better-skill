@@ -1,0 +1,2 @@
+ERROR: empty section: Also noticed
+PROOF FAILED

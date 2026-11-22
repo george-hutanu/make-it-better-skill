@@ -1,0 +1,2 @@
+ERROR: judges/home-ideal/raw-j2-o2.txt: ORDER is not 2
+PROOF FAILED

@@ -1,0 +1,2 @@
+ERROR: Judges TALLY line does not match the votes: wrote "TALLY WIN touched=1 won=1 lost=0 tied=0", votes give "TALLY NO CLEAR WIN touched=1 won=0 lost=0 tied=1"
+PROOF FAILED

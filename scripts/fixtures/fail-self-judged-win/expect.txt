@@ -1,0 +1,2 @@
+ERROR: Verdict WIN on a self-judged run; the most it can reach is NO CLEAR WIN
+PROOF FAILED

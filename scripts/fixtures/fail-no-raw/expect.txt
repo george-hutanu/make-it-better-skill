@@ -1,0 +1,2 @@
+ERROR: judges/home-ideal has no raw judge replies
+PROOF FAILED

@@ -1,0 +1,2 @@
+ERROR: changed pair home-empty.png has no judges/home-empty/key.json
+PROOF FAILED

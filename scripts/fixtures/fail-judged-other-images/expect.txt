@@ -1,0 +1,2 @@
+ERROR: judges/home-ideal/key.json does not match before/home-ideal.png and after/home-ideal.png
+PROOF FAILED

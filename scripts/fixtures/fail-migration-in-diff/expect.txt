@@ -1,0 +1,2 @@
+ERROR: diff touches apps/api/migrations/0042_add_slot.sql (migration, permission or policy file) and Change cites no spec for it
+PROOF FAILED

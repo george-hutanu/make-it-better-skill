@@ -1,0 +1,2 @@
+ERROR: check line has no exit code: - pnpm check:ui-text
+PROOF FAILED

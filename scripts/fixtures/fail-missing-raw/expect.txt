@@ -1,0 +1,2 @@
+ERROR: judges/home-ideal/raw-j2-o2.txt is missing
+PROOF FAILED

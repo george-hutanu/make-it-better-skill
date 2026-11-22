@@ -1,0 +1,2 @@
+ERROR: touched pair home-ideal.png has no judges/home-ideal/key.json
+PROOF FAILED

@@ -1,0 +1,58 @@
+# DriveIt extra block list for scripts/guard-bash.sh: one POSIX ERE per line, matched on the normalized and the lower-case command; a before-go or before-proven-go prefix limits the phase. Each pattern was checked against real script, host and device names in the repo on 2026-11-22.
+# A "#" line is the reason printed for the rules under it. Rules end in "[ ]" so an editor cannot strip the closing space.
+
+# production deploys by pushing to the git ref production (docs/07-operations/production.md; qa safety.md section 4)
+[ /]git [^;]*push [^;]*[: /](refs/heads/)?production[ ]
+
+# the production hosts driveit.ro and api.driveit.ro are never reached (production.md; qa safety.md section 4)
+https?:/+([a-z0-9-]+\.)*driveit\.ro[/:?# ]
+[ /](curl|wget|xh|http|https|ssh|scp|sftp|nc|telnet|openssl|dig|nslookup|host|ping|traceroute)( [^;]*)? ([a-z0-9-]+\.)*driveit\.ro[/: ]
+
+# railway is read-only: only logs, status, whoami and deployment list (qa safety.md section 15)
+[ /]railway (config|restart|scale|api|dev|bucket|tcp-proxy|cron|functions|open|sandbox|agent|setup)[ ]
+
+# production identifiers and the store review login code are never set or read in a command (qa safety.md section 4)
+review_login_code=
+\$review_login_code
+apns_topic=ro\.driveit\.app[ ]
+ro\.driveit\.tests\.pack
+
+# Play uploads and the upload key are the owner's steps, never a run's (qa safety.md section 12; E-01-14)
+[ /]tools/android-play\.sh[ ]
+[ /]tools/android-upload-key\.sh[ ]
+[ /]tools/play-upload[/ ]
+
+# TestFlight upload is the last step of the after-go chain: it needs a proven go (docs/08-engineering/handover.md)
+before-proven-go [ /]tools/ios-testflight\.sh[ ]
+
+# these scripts read ../../.env, which holds a real app_migrate database address (qa safety.md section 5)
+[ /]pnpm ([^;]* )?(migrate|bootstrap|import-bank|seed:[a-z]+|dossier:rekey)[ ]
+[ /]pnpm ([^;]* )?(--filter|-f)[ =]?(@?driveit/(api|worker|db)|(\./)?(apps/(api|worker)|packages/db)/?) ([^;]* )?(run )?(test|start|check|setup|dev)[ ]
+[ /]pnpm ([^;]* )?(-c|--dir)[ =]?([^ ;]*/)?(apps/(api|worker)|packages/db)/? ([^;]* )?(run )?(test|start|check|setup|dev)[ ]
+[ /](apps/(api|worker)|packages/db)/? (; )+(pnpm|npm|yarn) ([^;]* )?(run )?(test|start|check|setup|dev)[ ]
+[ /]pnpm ([^;]* )?(-r|--recursive) ([^;]* )?(run )?(test|start|check)[ ]
+[ /]pnpm (-w )?(run )?check[ ]
+
+# the repo's docker compose stack and the sync test stack are shared with other sessions (qa safety.md section 16)
+[ /]pnpm ([^;]* )?db:(up|down|setup)[ ]
+[ /]docker[- ]compose (-f [^ ;]+ )*(up|down|stop|start|restart|rm|kill|create)[ ]
+[ /]docker (system|volume|container|image|network|builder) prune[ ]
+[ /]tools/check-sync\.sh down[ ]
+
+# these ports belong to other sessions and to local Debug builds: bind only a free port you checked (qa safety.md section 16)
+(--port[ =]|[ ;]-p ?|[ ;]port=)(3000|3001|3100|3107|5037|8089|8109|8762|9090|9464|9465|54320|54330|54350)[ :]
+
+# the web dev server binds port 3100 and is never used for timing (apps/web/package.json; qa safety.md section 16)
+[ /]pnpm ([^;]* )?(--filter|-f)[ =]?@?driveit/web ([^;]* )?(run )?dev[ ]
+
+# the owner's emulator and the shared emulator template are never used (qa safety.md section 16; handover.md)
+emulator-5554[ :]
+[ /=]driveit_api36[ ./]
+
+# simulators are named by your own UDID, never booted, all or unavailable (qa safety.md section 16)
+[ /]simctl (shutdown|erase|delete|boot|install|uninstall|launch|terminate|openurl|io|push|privacy|ui|status_bar|keychain|spawn|location|addmedia|pbcopy|pbpaste|getenv|get_app_container|rename|upgrade|clone|install_app_data|icloud_sync|pbsync) ([^;]* )?(all|booted|unavailable)[ ]
+
+# adb acts on every device unless -s names yours, and the adb server is shared (qa safety.md section 16)
+[ /]adb ([^;]* )?(kill-server|start-server)[ ]
+[ /]adb ([^;]* )?reverse --remove-all
+[ /]adb (shell|install|install-multiple|uninstall|emu|reboot|push|pull|logcat|reverse|forward|root|unroot|remount|exec-out|wait-for-device|bugreport|tcpip|usb|connect|disconnect)[ ]

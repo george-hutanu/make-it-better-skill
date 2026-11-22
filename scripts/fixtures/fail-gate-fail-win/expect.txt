@@ -1,0 +1,2 @@
+ERROR: Verdict WIN but gate "contrast" is FAIL
+PROOF FAILED

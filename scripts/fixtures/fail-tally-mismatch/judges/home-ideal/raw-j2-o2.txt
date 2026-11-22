@@ -1,0 +1,6 @@
+PAIR: home-ideal
+ORDER: 2
+VOTE: Y
+SCORE X: 8
+SCORE Y: 6
+j22

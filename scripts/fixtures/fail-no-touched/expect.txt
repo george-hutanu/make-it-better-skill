@@ -1,0 +1,2 @@
+ERROR: no touched pair
+PROOF FAILED

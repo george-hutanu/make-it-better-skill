@@ -1,0 +1,2 @@
+ERROR: pair home-empty.png is not listed in Pairs as touched or context
+PROOF FAILED

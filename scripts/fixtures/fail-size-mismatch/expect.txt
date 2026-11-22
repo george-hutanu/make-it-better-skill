@@ -1,0 +1,2 @@
+ERROR: pair home-empty.png size differs: before 8x8, after 9x8
+PROOF FAILED

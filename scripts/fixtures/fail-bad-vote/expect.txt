@@ -1,0 +1,2 @@
+ERROR: judges/home-ideal/raw-j1-o1.txt: no VOTE line with X, Y or SAME
+PROOF FAILED

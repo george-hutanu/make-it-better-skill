@@ -1,0 +1,2 @@
+ERROR: IDEAS.md mechanisms span 2 lenses; Small needs 3
+PROOF FAILED

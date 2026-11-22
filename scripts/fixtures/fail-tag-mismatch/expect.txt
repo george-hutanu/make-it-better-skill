@@ -1,0 +1,2 @@
+ERROR: pair home-empty.png is context in Pairs but touched in judges/home-empty/key.json
+PROOF FAILED

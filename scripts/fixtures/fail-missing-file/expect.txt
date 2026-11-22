@@ -1,0 +1,2 @@
+ERROR: missing file: PROOF.md
+PROOF FAILED
